@@ -1,70 +1,97 @@
-# Getting Started with Create React App
+# Bot Battlr - React Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Description
+Bot Battlr is a web application that allows users to browse through a list of robots, view their details, and enlist them into their army. The application demonstrates the use of React components, state management, and RESTful API interactions.
 
-## Available Scripts
+## Features
+- View a collection of available bots
+- Enlist bots in your army
+- Release bots from your army
+- Permanently discharge bots from service
+- Each bot can only be enlisted once
+- Responsive grid layout for bot display
 
-In the project directory, you can run:
+## Installation
+1. Clone the repository
+```bash
+git clone <repository-url>
+cd bot-battlr
+```
 
-### `npm start`
+2. Install dependencies
+```bash
+npm install
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+3. Start the JSON server (for the backend)
+```bash
+json-server --watch db.json
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+4. Start the React application (in a new terminal)
+```bash
+npm start
+```
 
-### `npm test`
+## Usage
+- **View Bots**: Browse through the collection of available bots in the main display area
+- **Enlist Bot**: Click on any bot card in the collection to add it to your army
+- **Release Bot**: Click on a bot in your army to release it back to the collection
+- **Discharge Bot**: Click the red "x" button on any bot card to permanently remove it from both your army and the collection
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## API Endpoints
+The application uses the following endpoints:
+- GET `/bots` - Fetch all available bots
+- DELETE `/bots/:id` - Permanently remove a bot from the database
 
-### `npm run build`
+## Components
+1. **App.js**: Main component that manages state and routing
+2. **BotCollection.js**: Displays all available bots
+3. **YourBotArmy.js**: Shows enlisted bots in your army
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## State Management
+The application manages the following states:
+- List of all bots
+- List of enlisted bots (army)
+- Bot enlistment status
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Styling
+The application uses CSS Grid for responsive layout and includes:
+- Card-based design for bot display
+- Hover effects for interactive elements
+- Responsive grid layout
+- Clear visual hierarchy
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Technical Requirements
+- Node.js
+- npm or yarn
+- JSON Server
+- React.js
 
-### `npm run eject`
+## Contributing
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## License
+This project is licensed under the MIT License.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Project Structure
+```
+bot-battlr/
+├── src/
+│   ├── Components/
+│   │   ├── BotCollection.js
+│   │   └── YourBotArmy.js
+│   ├── App.js
+│   ├── index.js
+│   ├── index.css
+│   └── App.css
+├── public/
+│   └── index.html
+├── db.json
+├── package.json
+└── README.md
+```
